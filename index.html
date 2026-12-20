@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>MD TRAINING | Fitness Academy</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f31;--panel2:#1b2a40;--lime:#b7f36b;--muted:#9fb0c5;--white:#f5f8fc}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#13233a);color:var(--white);font:16px system-ui,Arial,sans-serif}
+header{padding:24px max(18px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26364b}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:22px}.brand span{color:var(--lime)}.tag{color:var(--muted);font-size:12px}
+main{max-width:1050px;margin:auto;padding:24px 18px 90px}.hero{background:linear-gradient(120deg,#253c55,#182b40);border:1px solid #344c65;border-radius:24px;padding:28px;display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:center}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:8px 0 12px}.hero p,.muted{color:var(--muted);line-height:1.55}.eyebrow{color:var(--lime);font-weight:800;font-size:12px;letter-spacing:2px}
+.hero-icon{font-size:100px;text-align:center;filter:drop-shadow(0 10px 18px #0008)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 28px}.stat,.card{background:var(--panel);border:1px solid #26364b;border-radius:18px;padding:18px}.stat b{display:block;font-size:25px;color:var(--lime)}.stat small{color:var(--muted)}
+h2{font-size:22px;margin:26px 0 14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card h3{margin:8px 0}.emoji{font-size:32px}.card p{color:var(--muted);font-size:14px;min-height:42px;line-height:1.4}
+button{border:0;border-radius:12px;padding:12px 16px;background:var(--lime);color:#15220c;font-weight:800;cursor:pointer}button.secondary{background:#2a3b52;color:var(--white)}button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.workout{display:none;margin-top:18px}.workout.active{display:block}.demo-screen{display:none;margin-top:18px}.demo-screen.active{display:block}.demo-stage{background:linear-gradient(145deg,#21354c,#101b2b);border:1px solid #344c65;border-radius:18px;padding:22px;text-align:center}.demo-figure{font-size:76px;animation:bob 1.8s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}.demo-steps{color:var(--muted);line-height:1.7;text-align:left;padding-left:22px}.demo-label{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:1.5px}.timer{font-size:54px;font-weight:900;color:var(--lime);font-variant-numeric:tabular-nums;margin:12px 0}
+.progress{height:9px;background:#29384b;border-radius:9px;overflow:hidden;margin:12px 0}.progress div{height:100%;width:0;background:var(--lime);transition:width .2s}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}.notice{background:#27354a;border-radius:14px;padding:13px;color:#d7e2ef;font-size:13px;margin-top:18px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}nav button{background:#24354b;color:#dce7f4}nav button.active{background:var(--lime);color:#15220c}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero-icon{display:none}.grid{grid-template-columns:1fr 1fr}.stats{gap:8px}.stat{padding:13px}.stat b{font-size:21px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.stats small{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">MD <span>TRAINING</span></div><div class="tag">FITNESS TRAINING ACADEMY</div></div><div class="tag">YOUR PACE • YOUR PROGRESS</div></header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">WELCOME TO YOUR ACADEMY</div><h1>Build healthy<br>habits. Move better.</h1>
+ <p>Simple guided sessions for strength, movement and recovery. Start gently, take breaks, and progress at a comfortable pace.</p>
+ <button onclick="document.getElementById('sessions').scrollIntoView({behavior:'smooth'})">Explore Training</button></div>
+ <div class="hero-icon">💪</div>
+</section>
+<section class="stats">
+ <div class="stat"><b id="points">0</b><small>Academy points</small></div>
+ <div class="stat"><b id="completed">0</b><small>Sessions completed</small></div>
+ <div class="stat"><b id="streak">0</b><small>Active days</small></div>
+</section>
+<nav><button class="active" onclick="showTab('sessions',this)">Training</button><button onclick="showTab('progress',this)">My Progress</button><button onclick="showTab('guide',this)">Safety Guide</button></nav>
+<section id="sessions">
+ <h2>Choose a session</h2>
+ <div class="grid">
+  <article class="card"><div class="emoji">🌤️</div><h3>Warm-up</h3><p>Easy mobility and gentle movement to get ready.</p><button onclick="showDemo('Warm-up',180,'🌤️',['Stand comfortably and loosen your shoulders.','March gently in place if comfortable.','Move smoothly; do not force any stretch.'])">Start session</button></article>
+  <article class="card"><div class="emoji">🚶</div><h3>Brisk Walk</h3><p>A comfortable walking session. Keep a pace where you can talk.</p><button onclick="showDemo('Brisk Walk',300,'🚶',['Stand tall and look forward.','Walk at a pace where you can still talk.','Slow down or rest whenever needed.'])">Start session</button></article>
+  <article class="card"><div class="emoji">🧘</div><h3>Stretch & Recover</h3><p>Gentle stretches with no bouncing or forcing a position.</p><button onclick="showDemo('Stretch & Recover',180,'🧘',['Move slowly into a comfortable stretch.','Keep breathing normally; never bounce.','Ease out gently if you feel discomfort.'])">Start session</button></article>
+  <article class="card"><div class="emoji">🪑</div><h3>Chair Squat Practice</h3><p>Optional controlled sit-to-stand practice using a stable chair.</p><button onclick="showDemo('Chair Squat Practice',120,'🪑',['Place a stable chair behind you.','Bend hips and knees slowly toward the chair.','Stand back up with control; use support if needed.'])">Start session</button></article>
+  <article class="card"><div class="emoji">🧍</div><h3>Balance Basics</h3><p>Easy balance practice beside a stable support.</p><button onclick="showDemo('Balance Basics',120,'🧍',['Stand beside a sturdy support or wall.','Shift your weight gently while holding support.','Keep the movement small and steady.'])">Start session</button></article>
+  <article class="card"><div class="emoji">💧</div><h3>Rest & Hydrate</h3><p>A recovery break. Drink water and relax.</p><button onclick="showDemo('Rest & Hydrate',120,'💧',['Sit or stand comfortably.','Take a relaxed breathing break.','Drink water if you are thirsty.'])">Start session</button></article>
+ </div>
+ <section class="card demo-screen" id="demoScreen">
+  <div class="demo-label">BEFORE YOU START • WORKOUT DEMO</div>
+  <h2 id="demoName">Warm-up</h2>
+  <div class="demo-stage"><div class="demo-figure" id="demoFigure">🌤️</div><p id="demoCaption" class="muted">Watch the movement guide first.</p></div>
+  <h3>How to do it</h3><ol class="demo-steps" id="demoSteps"></ol>
+  <div class="notice">This is a simple illustrated guide, not a live demonstration video. Move gently and stop if you feel pain, dizzy or unwell.</div>
+  <div class="row" style="margin-top:14px"><button onclick="beginWorkout()">I watched the demo — Start Workout</button><button class="secondary" onclick="skipDemo()">Skip Demo & Start</button><button class="secondary" onclick="closeDemo()">Back to workouts</button></div>
+ </section>
+ <section class="card workout" id="workout">
+  <div class="eyebrow">CURRENT SESSION</div><h2 id="sessionName">Warm-up</h2><p class="muted">Follow the timer at a comfortable pace. You can pause or stop whenever you need.</p>
+  <div class="timer" id="timer">03:00</div><div class="progress"><div id="bar"></div></div>
+  <div class="row"><button id="toggle" onclick="toggleTimer()">Start</button><button class="secondary" onclick="stopSession()">Stop</button><button class="secondary" onclick="finishSession()">Complete</button></div>
+ </section>
+</section>
+<section id="progress" style="display:none"><h2>My Progress</h2><div class="card"><p>Points are just a fun way to track participation—not a measure of fitness or health.</p><h3><span id="p2">0</span> points earned</h3><p><span id="c2">0</span> sessions completed</p><button class="secondary" onclick="resetProgress()">Reset demo progress</button></div></section>
+<section id="guide" style="display:none"><h2>Training safely</h2><div class="card"><p>• Begin with an easy session and take rest whenever needed.<br>• Drink water and use a clear, safe space.<br>• Stop if you feel pain, dizzy, faint or unwell, and tell a trusted adult.<br>• Avoid max-effort challenges or trying to exercise through discomfort.<br>• This app is for general activity ideas, not medical advice.</p></div></section>
+<div class="notice">Prototype version 3 • Demo screen can be watched or skipped before every workout. No account or personal data is required. Progress is stored only in this browser on this device.</div>
+</main>
+<footer>© MD TRAINING • Fitness Training Academy • Prototype v2</footer>
+<script>
+let total=180,remaining=180,interval=null,running=false,current='',pendingName='',pendingSeconds=180;
+let points=Number(localStorage.mdPoints||0),completed=Number(localStorage.mdCompleted||0);
+function render(){['points','p2'].forEach(id=>document.getElementById(id).textContent=points);['completed','c2'].forEach(id=>document.getElementById(id).textContent=completed);document.getElementById('streak').textContent=completed?1:0}
+function showTab(id,btn){['sessions','progress','guide'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function showDemo(name,seconds,emoji,steps){stopClock();pendingName=name;pendingSeconds=seconds;document.getElementById('workout').classList.remove('active');document.getElementById('demoName').textContent=name+' Demo';document.getElementById('demoFigure').textContent=emoji;document.getElementById('demoCaption').textContent='Review these steps before starting your session.';document.getElementById('demoSteps').innerHTML=steps.map(x=>'<li>'+x+'</li>').join('');document.getElementById('demoScreen').classList.add('active');document.getElementById('demoScreen').scrollIntoView({behavior:'smooth',block:'center'})}
+function beginWorkout(){startSession(pendingName,pendingSeconds);document.getElementById('demoScreen').classList.remove('active')}
+function skipDemo(){beginWorkout()}
+function closeDemo(){document.getElementById('demoScreen').classList.remove('active')}
+function startSession(name,seconds){stopClock();current=name;total=seconds;remaining=seconds;document.getElementById('sessionName').textContent=name;document.getElementById('workout').classList.add('active');document.getElementById('toggle').textContent='Start';updateTimer();document.getElementById('workout').scrollIntoView({behavior:'smooth',block:'center'})}
+function updateTimer(){let m=Math.floor(remaining/60),s=remaining%60;document.getElementById('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');document.getElementById('bar').style.width=((total-remaining)/total*100)+'%'}
+function stopClock(){if(interval)clearInterval(interval);interval=null;running=false}
+function toggleTimer(){if(running){stopClock();document.getElementById('toggle').textContent='Resume';return}running=true;document.getElementById('toggle').textContent='Pause';interval=setInterval(()=>{if(remaining>0){remaining--;updateTimer()}else{stopClock();document.getElementById('toggle').textContent='Finished'}},1000)}
+function stopSession(){stopClock();document.getElementById('workout').classList.remove('active')}
+function finishSession(){stopClock();completed++;points+=10;localStorage.mdPoints=points;localStorage.mdCompleted=completed;render();document.getElementById('toggle').textContent='Completed ✓';document.getElementById('bar').style.width='100%'}
+function resetProgress(){if(confirm('Reset demo progress on this device?')){points=0;completed=0;localStorage.removeItem('mdPoints');localStorage.removeItem('mdCompleted');render()}}
+render();
+</script>
+</body></html>
